@@ -104,9 +104,6 @@ def create_graph_w_y_int(df, labels: dict[str, str], checkboxes: dict[str, bool 
     lower_bound = df["y"] - df["y uncertainty"]
     lower_bound = lower_bound.to_numpy()
 
-    ax.scatter(x=x, y=upper_bound, color="orange", alpha=0.8)
-    ax.scatter(x=x, y=lower_bound, color="grey", alpha=0.8)
-
     creating_trendlines(trendlines=trendlines,
                         checkboxes=checkboxes,
                         ax=ax,
@@ -150,9 +147,6 @@ def create_graph_wo_y_int(labels: dict[str, str], df, checkboxes: dict[str, bool
 
     upper_bound = df["y"] + df["y uncertainty"]
     lower_bound = df["y"] - df["y uncertainty"]
-
-    ax.scatter(x=x, y=upper_bound, color="orange", alpha=0.8)
-    ax.scatter(x=x, y=lower_bound, color="grey", alpha=0.8)
 
     half_of_upper = len(upper_bound)//2
     half_of_lower = len(lower_bound) - half_of_upper
@@ -237,9 +231,6 @@ def load_user_graph(df, labels: dict[str, str], previous_lines: dict[str, list],
         half_of_upper = len(upper_bound) // 2
         half_of_lower = len(lower_bound) - half_of_upper
 
-    ax.scatter(x=x, y=upper_bound, color="orange", alpha=0.8)
-    ax.scatter(x=x, y=lower_bound, color="grey", alpha=0.8)
-
     creating_trendlines(trendlines=trendlines,
                         checkboxes=checkboxes,
                         ax=ax,
@@ -294,9 +285,6 @@ def create_graph_from_user(df, labels: dict[str, str], wants_legend: bool, graph
     else:
         half_of_upper = len(upper_bound) // 2
         half_of_lower = len(lower_bound) - half_of_upper
-
-    ax.scatter(x=x, y=upper_bound, color="orange", alpha=0.8)
-    ax.scatter(x=x, y=lower_bound, color="grey", alpha=0.8)
 
     creating_trendlines(trendlines=trendlines,
                         checkboxes=checkboxes,
